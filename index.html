@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Олія від Володимира — Натуральна Соняшникова Олія</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Martel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #D4801A; --gold-light: #F5C842; --amber: #C96A00;
+    --cream: #FBF3E2; --dark: #1A1000; --brown: #5C3A00; --text: #2E1A00;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--cream); color: var(--text); font-family: 'Martel', Georgia, serif; overflow-x: hidden; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #1A0A00 0%, #3B1F00 40%, #6B3800 70%, #C96A00 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; padding: 40px 20px;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 80%, rgba(212,128,26,0.35) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .petals {
+    position: absolute; top: -60px; right: -60px;
+    width: 420px; height: 420px; opacity: 0.08;
+    animation: slowspin 40s linear infinite;
+  }
+  .petals2 {
+    position: absolute; bottom: -80px; left: -80px;
+    width: 360px; height: 360px; opacity: 0.06;
+    animation: slowspin 55s linear infinite reverse;
+  }
+  @keyframes slowspin { to { transform: rotate(360deg); } }
+  .hero-badge {
+    display: inline-block;
+    border: 1.5px solid rgba(245,200,66,0.5); color: var(--gold-light);
+    font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+    padding: 7px 22px; border-radius: 40px; margin-bottom: 28px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.8rem, 9vw, 6rem); font-weight: 900; color: #fff;
+    text-align: center; line-height: 1.05; animation: fadeUp 0.9s 0.1s ease both;
+  }
+  .hero-title span { color: var(--gold-light); font-style: italic; }
+  .hero-sub {
+    color: rgba(255,255,255,0.7); font-size: clamp(1rem, 2.5vw, 1.2rem);
+    text-align: center; margin-top: 20px; max-width: 580px; line-height: 1.75;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+  .hero-cta {
+    display: inline-block; margin-top: 40px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--dark); font-family: 'Playfair Display', serif; font-weight: 700;
+    font-size: 1.1rem; padding: 16px 42px; border-radius: 50px; text-decoration: none;
+    box-shadow: 0 8px 30px rgba(212,128,26,0.5); transition: transform 0.2s, box-shadow 0.2s;
+    animation: fadeUp 1s 0.35s ease both; letter-spacing: 0.02em;
+  }
+  .hero-cta:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 14px 40px rgba(212,128,26,0.65); }
+  .scroll-hint {
+    position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+    color: rgba(255,255,255,0.4); font-size: 0.75rem; letter-spacing: 0.15em;
+    text-transform: uppercase; display: flex; flex-direction: column; align-items: center;
+    gap: 8px; animation: fadeUp 1.2s 0.6s ease both;
+  }
+  .scroll-hint::after {
+    content: ''; display: block; width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+    animation: scrollLine 1.5s ease-in-out infinite;
+  }
+  @keyframes scrollLine { 0%,100%{opacity:0.3;transform:scaleY(0.6)} 50%{opacity:1;transform:scaleY(1)} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+
+  /* TICKER */
+  .ticker-wrap { background: var(--gold); overflow: hidden; padding: 12px 0; white-space: nowrap; }
+  .ticker { display: inline-block; animation: ticker 28s linear infinite; font-size: 0.85rem; font-weight: 600; color: var(--dark); letter-spacing: 0.05em; }
+  @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* DIVIDER */
+  .divider {
+    text-align: center; padding: 50px 20px 10px;
+    font-family: 'Playfair Display', serif; font-size: 0.78rem;
+    letter-spacing: 0.3em; text-transform: uppercase; color: var(--amber);
+  }
+
+  /* PRODUCTS */
+  .products { padding: 20px 20px 70px; max-width: 1180px; margin: 0 auto; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem); font-weight: 900;
+    text-align: center; color: var(--brown); margin-bottom: 16px; line-height: 1.15;
+  }
+  .section-title span { color: var(--gold); font-style: italic; }
+  .section-intro {
+    text-align: center; max-width: 580px; margin: 0 auto 52px;
+    color: #6B4A10; line-height: 1.75; font-size: 1.02rem;
+  }
+  .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  @media(max-width:860px){ .cards { grid-template-columns: repeat(2,1fr); } }
+  @media(max-width:540px){ .cards { grid-template-columns: 1fr; } }
+  .cards-2 { grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); }
+
+  .card {
+    background: #fff; border-radius: 20px; overflow: hidden;
+    box-shadow: 0 6px 32px rgba(90,40,0,0.10); transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+  .card:hover { transform: translateY(-8px); box-shadow: 0 18px 48px rgba(90,40,0,0.17); }
+  .card-top {
+    height: 160px; display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; position: relative;
+  }
+  .card-top.fried  { background: linear-gradient(135deg,#FFF3CD,#FFCA4A); }
+  .card-top.steam  { background: linear-gradient(135deg,#FFF8E7,#FFE07A); }
+  .card-top.cold   { background: linear-gradient(135deg,#E8F7E0,#B5D99C); }
+  .card-top.flax   { background: linear-gradient(135deg,#E8EEF8,#A0B4E0); }
+  .card-top.pumpk  { background: linear-gradient(135deg,#FFF0E0,#FF9A3C); }
+  .card-top.hemp   { background: linear-gradient(135deg,#E6F5E0,#7DC463); }
+  .card-tag {
+    position: absolute; top: 14px; right: 14px;
+    background: var(--gold); color: #fff; font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px;
+  }
+  .card-body { padding: 22px 24px 26px; }
+  .card-title { font-family:'Playfair Display',serif; font-size:1.22rem; font-weight:700; color:var(--brown); margin-bottom:8px; }
+  .card-desc { font-size:0.9rem; color:#7A5020; line-height:1.65; margin-bottom:14px; }
+  .card-features { list-style:none; display:flex; flex-direction:column; gap:5px; }
+  .card-features li { font-size:0.82rem; color:#5C3A00; display:flex; align-items:flex-start; gap:8px; line-height:1.45; }
+  .card-features li::before { content:'✦'; color:var(--gold); font-size:0.6rem; flex-shrink:0; margin-top:3px; }
+
+  /* QUIZ */
+  .quiz-section {
+    background: linear-gradient(135deg,#FFF8EC 0%,#FFF0D0 100%);
+    padding: 80px 20px;
+    border-top: 2px solid rgba(212,128,26,0.15);
+    border-bottom: 2px solid rgba(212,128,26,0.15);
+  }
+  .quiz-wrap { max-width: 660px; margin: 0 auto; text-align: center; }
+  .quiz-wrap .section-title { margin-bottom: 10px; }
+  .quiz-wrap .section-intro { margin-bottom: 34px; }
+  .quiz-box { background:#fff; border-radius:24px; padding:36px 32px; box-shadow:0 8px 40px rgba(90,40,0,0.12); }
+  .quiz-question { font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--brown); margin-bottom:20px; min-height:52px; }
+  .quiz-options { display:flex; flex-direction:column; gap:10px; margin-bottom:8px; }
+  .quiz-opt {
+    background: var(--cream); border: 2px solid transparent; border-radius: 12px;
+    padding: 13px 18px; font-size: 0.93rem; color: var(--brown);
+    cursor: pointer; text-align: left; transition: all 0.2s; font-family: 'Martel', serif;
+  }
+  .quiz-opt:hover { border-color: var(--gold); background: #FFF5E0; }
+  .quiz-opt.selected { border-color: var(--amber); background: #FFF0CC; font-weight: 600; }
+  .quiz-result {
+    display: none; background: linear-gradient(135deg, var(--gold), var(--amber));
+    border-radius: 16px; padding: 28px 24px; color: #fff; margin-top: 10px;
+  }
+  .quiz-result.visible { display:block; animation: fadeUp 0.5s ease both; }
+  .quiz-result-icon { font-size: 3rem; margin-bottom: 10px; display: block; }
+  .quiz-result-title { font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; margin-bottom:8px; }
+  .quiz-result-text { font-size:0.93rem; line-height:1.6; opacity:0.93; }
+  .quiz-btn {
+    display: inline-block; margin-top: 18px;
+    background: rgba(255,255,255,0.25); color:#fff; border: 2px solid rgba(255,255,255,0.5);
+    font-family: 'Playfair Display',serif; font-weight:700; font-size:0.95rem;
+    padding: 11px 30px; border-radius: 50px; cursor:pointer;
+    transition: background 0.2s;
+  }
+  .quiz-btn:hover { background: rgba(255,255,255,0.4); }
+  .quiz-progress { font-size:0.75rem; color:#B07020; letter-spacing:0.1em; margin-bottom:12px; text-transform:uppercase; }
+  .quiz-bar-wrap { height:4px; background:#F0E4CC; border-radius:4px; margin-bottom:22px; overflow:hidden; }
+  .quiz-bar { height:100%; background: linear-gradient(90deg,var(--gold),var(--gold-light)); border-radius:4px; transition:width 0.4s ease; }
+
+  /* WHY */
+  .why { background: linear-gradient(135deg,#2E1A00 0%,#5C3000 100%); padding:80px 20px; position:relative; overflow:hidden; }
+  .why::before { content:'🌻'; position:absolute; font-size:18rem; opacity:0.04; top:-40px; right:-40px; line-height:1; pointer-events:none; }
+  .why-inner { max-width: 1000px; margin: 0 auto; }
+  .why .section-title { color:#fff; margin-bottom:14px; }
+  .why .section-intro { color:rgba(255,255,255,0.65); margin-bottom:50px; }
+  .why-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:22px; }
+  .why-item { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:28px 22px; text-align:center; transition:background 0.3s,border-color 0.3s; }
+  .why-item:hover { background:rgba(212,128,26,0.15); border-color:rgba(212,128,26,0.4); }
+  .why-icon { font-size:2.4rem; margin-bottom:12px; display:block; }
+  .why-label { font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; color:var(--gold-light); margin-bottom:8px; }
+  .why-text { font-size:0.85rem; color:rgba(255,255,255,0.6); line-height:1.6; }
+
+  /* TESTIMONY */
+  .testimony { max-width:860px; margin:0 auto; padding:80px 24px; text-align:center; }
+  .quote-mark { font-family:'Playfair Display',serif; font-size:7rem; color:var(--gold-light); line-height:0.5; margin-bottom:20px; opacity:0.5; }
+  .quote-text { font-family:'Playfair Display',serif; font-size:clamp(1.1rem,3vw,1.6rem); font-style:italic; color:var(--brown); line-height:1.65; margin-bottom:28px; }
+  .quote-author { font-size:0.85rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold); }
+
+  /* CONTACT */
+  .contact { background:var(--cream); padding:0 20px 80px; }
+  .contact-box {
+    max-width:680px; margin:0 auto;
+    background: linear-gradient(135deg,#fff 0%,#FFF8E8 100%);
+    border: 2px solid rgba(212,128,26,0.2); border-radius:28px;
+    padding: 50px 40px; box-shadow: 0 12px 50px rgba(90,40,0,0.10); text-align:center;
+  }
+  .contact-box .section-title { font-size:2rem; margin-bottom:12px; }
+  .contact-box .section-intro { margin-bottom:36px; }
+  .contact-info { display:flex; flex-direction:column; gap:14px; align-items:center; }
+  .contact-row {
+    display:flex; align-items:center; gap:14px;
+    background:rgba(212,128,26,0.07); border-radius:14px;
+    padding:14px 24px; width:100%; max-width:410px;
+  }
+  .contact-icon { font-size:1.55rem; flex-shrink:0; }
+  .contact-label { text-align:left; }
+  .contact-label strong { display:block; font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:2px; }
+  .contact-label span { font-size:0.97rem; font-weight:600; color:var(--brown); }
+
+  /* FOOTER */
+  footer { background:var(--dark); color:rgba(255,255,255,0.35); text-align:center; padding:30px 20px; font-size:0.8rem; letter-spacing:0.05em; }
+  footer span { color:var(--gold); }
+
+  /* REVEAL */
+  .reveal { opacity:0; transform:translateY(36px); transition:opacity 0.7s ease,transform 0.7s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  @media(max-width:480px){ .contact-box{padding:30px 18px;} .quiz-box{padding:26px 18px;} }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="petals" viewBox="0 0 200 200" fill="none">
+    <g fill="white">
+      <ellipse cx="100" cy="30" rx="10" ry="28"/>
+      <ellipse cx="100" cy="30" rx="10" ry="28" transform="rotate(30 100 100)"/>
+      <ellipse cx="100" cy="30" rx="10" ry="28" transform="rotate(60 100 100)"/>
+      <ellipse cx="100" cy="30" rx="10" ry="28" transform="rotate(90 100 100)"/>
+      <ellipse cx="100" cy="30" rx="10" ry="28" transform="rotate(120 100 100)"/>
+      <ellipse cx="100" cy="30" rx="10" ry="28" transform="rotate(150 100 100)"/>
+      <ellipse cx="100" cy="30" rx="10" ry="28" transform="rotate(180 100 100)"/>
+      <ellipse cx="100" cy="30" rx="10" ry="28" transform="rotate(210 100 100)"/>
+      <ellipse cx="100" cy="30" rx="10" ry="28" transform="rotate(240 100 100)"/>
+      <ellipse cx="100" cy="30" rx="10" ry="28" transform="rotate(270 100 100)"/>
+      <ellipse cx="100" cy="30" rx="10" ry="28" transform="rotate(300 100 100)"/>
+      <ellipse cx="100" cy="30" rx="10" ry="28" transform="rotate(330 100 100)"/>
+    </g>
+    <circle cx="100" cy="100" r="28" fill="white"/>
+  </svg>
+  <svg class="petals2" viewBox="0 0 200 200" fill="none">
+    <g fill="white">
+      <ellipse cx="100" cy="30" rx="10" ry="28"/>
+      <ellipse cx="100" cy="30" rx="10" ry="28" transform="rotate(45 100 100)"/>
+      <ellipse cx="100" cy="30" rx="10" ry="28" transform="rotate(90 100 100)"/>
+      <ellipse cx="100" cy="30" rx="10" ry="28" transform="rotate(135 100 100)"/>
+      <ellipse cx="100" cy="30" rx="10" ry="28" transform="rotate(180 100 100)"/>
+      <ellipse cx="100" cy="30" rx="10" ry="28" transform="rotate(225 100 100)"/>
+      <ellipse cx="100" cy="30" rx="10" ry="28" transform="rotate(270 100 100)"/>
+      <ellipse cx="100" cy="30" rx="10" ry="28" transform="rotate(315 100 100)"/>
+    </g>
+    <circle cx="100" cy="100" r="28" fill="white"/>
+  </svg>
+
+  <div class="hero-badge">🌻 Натуральна олія від виробника</div>
+  <h1 class="hero-title">Олія,<br>як у <span>бабусі</span></h1>
+  <p class="hero-sub">Жарена, парена, сиродавлена, лляна, гарбузова, конопляна — кожна крапля з душею. Без хімії, без посередників. Від <strong style="color:var(--gold-light)">Володимира</strong> — прямо на ринку.</p>
+  <a href="#contact" class="hero-cta">📍 Знайти на ринку</a>
+  <div class="scroll-hint">Гортай вниз</div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <span class="ticker">🌻 Свіже давлення щотижня &nbsp;·&nbsp; 🫙 Розлив у вашу тару &nbsp;·&nbsp; 💯 Без консервантів &nbsp;·&nbsp; 🌿 Тільки натуральне насіння &nbsp;·&nbsp; 🤝 Можна спробувати перед покупкою &nbsp;·&nbsp; 📦 Оптові замовлення &nbsp;·&nbsp; 🕖 Щодня 7:30–14:00 &nbsp;·&nbsp; 🌻 Свіже давлення щотижня &nbsp;·&nbsp; 🫙 Розлив у вашу тару &nbsp;·&nbsp; 💯 Без консервантів &nbsp;·&nbsp; 🌿 Тільки натуральне насіння &nbsp;·&nbsp; 🤝 Можна спробувати перед покупкою &nbsp;·&nbsp; 📦 Оптові замовлення &nbsp;·&nbsp; 🕖 Щодня 7:30–14:00 &nbsp;·&nbsp;</span>
+</div>
+
+<!-- SONYASHNYK -->
+<div class="divider reveal">— Соняшникова олія —</div>
+<section class="products">
+  <h2 class="section-title reveal">Три види<br><span>соняшникової</span></h2>
+  <p class="section-intro reveal">Одне насіння — три абсолютно різні олії. Спосіб давлення змінює все: смак, колір, запах і користь для організму.</p>
+  <div class="cards">
+
+    <div class="card reveal">
+      <div class="card-top fried">
+        <span class="card-tag">Найпопулярніша</span>🍳
+      </div>
+      <div class="card-body">
+        <div class="card-title">Жарена (смажена)</div>
+        <p class="card-desc">Насіння обсмажують до золотистого кольору перед давлінням. Саме звідси — той легендарний запах, що лине на весь ринок і збуджує апетит.</p>
+        <ul class="card-features">
+          <li>Насичений горіховий аромат — впізнаєте з закритими очима</li>
+          <li>Темно-золотистий, майже бурштиновий колір</li>
+          <li>Ідеальна для борщу, смаженої картоплі, тушкованих овочів</li>
+          <li>Традиційний смак — точно як у бабусі на кухні</li>
+          <li>Надає апетитний запах страві під час смаження</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-top steam">
+        <span class="card-tag">М'який смак</span>💧
+      </div>
+      <div class="card-body">
+        <div class="card-title">Парена</div>
+        <p class="card-desc">Насіння обробляється парою перед давлінням — без відкритого вогню. Олія виходить ніжніша, прозоріша, без різкого запаху.</p>
+        <ul class="card-features">
+          <li>Легкий, делікатний аромат — не перебиває смак страви</li>
+          <li>Прозорий золотистий колір, гарно виглядає на столі</li>
+          <li>Чудова для випічки, млинців, пирогів</li>
+          <li>Підходить для дитячого харчування</li>
+          <li>Нейтральніша при нагріванні — менше диміть на сковороді</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-top cold">
+        <span class="card-tag">Найкорисніша</span>🌿
+      </div>
+      <div class="card-body">
+        <div class="card-title">Сиродавлена (холодний віджим)</div>
+        <p class="card-desc">Насіння давлять без будь-якого нагрівання. Максимум живих вітамінів, ферментів і корисних жирів — нічого не руйнується температурою.</p>
+        <ul class="card-features">
+          <li>Рекордний вміст вітаміну E — найсильнішого антиоксиданту</li>
+          <li>Каламутний або зеленкуватий відтінок — ознака натуральності</li>
+          <li>Тільки для холодного вживання: салати, дипи, заправки</li>
+          <li>Зміцнює імунітет і підтримує серцево-судинну систему</li>
+          <li>Не нагрівати — смажити не можна, вся користь зникне</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- OTHER OILS -->
+<div class="divider reveal">— Інші натуральні олії —</div>
+<section class="products" style="padding-top:20px;">
+  <h2 class="section-title reveal">Лляна, гарбузова,<br><span>конопляна</span></h2>
+  <p class="section-intro reveal">Ці олії — справжні скарби природи. Кожна має свій неповторний характер, смак і унікальну користь для здоров'я.</p>
+  <div class="cards cards-2">
+
+    <div class="card reveal">
+      <div class="card-top flax">
+        <span class="card-tag">Для здоров'я №1</span>🌾
+      </div>
+      <div class="card-body">
+        <div class="card-title">Лляна олія</div>
+        <p class="card-desc">Одна з найдавніших цілющих олій — її рекомендують лікарі ще з часів Гіппократа. Абсолютний лідер за вмістом рослинних омега-3.</p>
+        <ul class="card-features">
+          <li>Найбагатше рослинне джерело омега-3 жирних кислот</li>
+          <li>Знижує холестерин і підтримує серце та судини</li>
+          <li>Покращує роботу кишківника, допомагає при закрепах</li>
+          <li>Злегка гіркуватий смак — специфічний, але корисний</li>
+          <li>Не смажити! Вживати 1–2 ст.л. вранці натще або в салатах</li>
+          <li>Зберігати в холодильнику та темному місці</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-top pumpk">
+        <span class="card-tag">Гастрономічна</span>🎃
+      </div>
+      <div class="card-body">
+        <div class="card-title">Гарбузова олія</div>
+        <p class="card-desc">Темна, насичена, з горіховим ароматом. Австрійці та словенці вважають її "чорним золотом" і поливають нею навіть морозиво!</p>
+        <ul class="card-features">
+          <li>Інтенсивний горіхово-карамельний аромат та смак</li>
+          <li>Темно-зелений колір — оригінальне доповнення до страв</li>
+          <li>Корисна для чоловічого здоров'я та нирок</li>
+          <li>Народний засіб від паразитів — перевірений роками</li>
+          <li>Ідеальна для гарбузового супу, гречки, запечених овочів</li>
+          <li>Стакан супу з крапелькою цієї олії — вишукано та смачно</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-top hemp">
+        <span class="card-tag">Рідкість на ринку</span>🌱
+      </div>
+      <div class="card-body">
+        <div class="card-title">Конопляна олія</div>
+        <p class="card-desc">Ні, це не те, про що ви подумали 😄 Технічні коноплі — суперфуд із унікальним балансом омега-3 і омега-6, якого немає жодна інша олія.</p>
+        <ul class="card-features">
+          <li>Ідеальне природне співвідношення омега-3 до омега-6 — 1:3</li>
+          <li>Ніжний горіховий смак із легкими трав'яними нотками</li>
+          <li>Підтримує нервову систему та покращує якість сну</li>
+          <li>Корисна для шкіри, волосся та нігтів — вживають і наносять</li>
+          <li>Тільки холодне вживання, нагрівати не можна</li>
+          <li>Рідкість! Питайте Володимира про наявність</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="quiz-section">
+  <div class="quiz-wrap">
+    <h2 class="section-title reveal">Яка олія<br><span>саме ваша?</span></h2>
+    <p class="section-intro reveal">Дайте відповідь на 3 питання — і дізнайтеся, яку олію Володимир порадить особисто для вас!</p>
+    <div class="quiz-box reveal">
+      <div class="quiz-progress" id="qProgress">Питання 1 з 3</div>
+      <div class="quiz-bar-wrap"><div class="quiz-bar" id="qBar" style="width:33%"></div></div>
+      <div class="quiz-question" id="qQuestion"></div>
+      <div class="quiz-options" id="qOptions"></div>
+      <div class="quiz-result" id="qResult">
+        <span class="quiz-result-icon" id="rIcon"></span>
+        <div class="quiz-result-title" id="rTitle"></div>
+        <div class="quiz-result-text" id="rText"></div>
+        <br>
+        <button class="quiz-btn" onclick="resetQuiz()">🔄 Пройти ще раз</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why">
+  <div class="why-inner">
+    <h2 class="section-title reveal">Чому обирають<br><span>Володимира?</span></h2>
+    <p class="section-intro reveal">Не магазин і не завод — родинне виробництво, де кожна пляшка має ім'я та обличчя.</p>
+    <div class="why-grid">
+      <div class="why-item reveal">
+        <span class="why-icon">🌻</span>
+        <div class="why-label">Власне насіння</div>
+        <p class="why-text">Відбираємо найкраще насіння без ГМО та хімічної обробки — знаємо звідки кожне зернятко</p>
+      </div>
+      <div class="why-item reveal">
+        <span class="why-icon">⚙️</span>
+        <div class="why-label">Свіже давлення</div>
+        <p class="why-text">Давимо щотижня — олія завжди свіжа. Жодних запасів роками на складі</p>
+      </div>
+      <div class="why-item reveal">
+        <span class="why-icon">💯</span>
+        <div class="why-label">Без добавок</div>
+        <p class="why-text">Нуль консервантів, барвників, ароматизаторів. Тільки чиста натуральна олія</p>
+      </div>
+      <div class="why-item reveal">
+        <span class="why-icon">💰</span>
+        <div class="why-label">Ціна від виробника</div>
+        <p class="why-text">Купуєте напряму — без надбавок магазину і без посередників. Чесно</p>
+      </div>
+      <div class="why-item reveal">
+        <span class="why-icon">🫙</span>
+        <div class="why-label">Різні об'єми</div>
+        <p class="why-text">Від 0.5 літра до каністри 5 літрів. Зручний розлив у вашу тару</p>
+      </div>
+      <div class="why-item reveal">
+        <span class="why-icon">🤝</span>
+        <div class="why-label">Спробуйте спочатку</div>
+        <p class="why-text">Завжди дамо скуштувати перед покупкою. Ми впевнені в кожній краплі</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONY -->
+<section class="testimony reveal">
+  <div class="quote-mark">"</div>
+  <p class="quote-text">Беру у Володимира вже четвертий рік. Як тільки спробувала жарену — більше з супермаркету не купую. Різниця — як між живою музикою та записом.</p>
+  <div class="quote-author">— Наталія, постійна покупниця</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-box reveal">
+    <h2 class="section-title">Де знайти<br><span>Володимира?</span></h2>
+    <p class="section-intro">Приходьте — впізнаєте по запаху ще з другого ряду 😄 Щодня раніше за більшість із нас!</p>
+    <div class="contact-info">
+      <div class="contact-row">
+        <div class="contact-icon">📍</div>
+        <div class="contact-label">
+          <strong>Де знайти</strong>
+          <span>Центральний ринок, ряд 3, місце 17</span>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">🕖</div>
+        <div class="contact-label">
+          <strong>Графік роботи</strong>
+          <span>Щодня: 7:30 — 14:00</span>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">📞</div>
+        <div class="contact-label">
+          <strong>Замовити заздалегідь</strong>
+          <span>+380 XX XXX XX XX</span>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">📦</div>
+        <div class="contact-label">
+          <strong>Опт — теж є</strong>
+          <span>Дзвоніть — домовимось про ціну</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>🌻 Олія від <span>Володимира</span> — натуральна, свіжа, з любов'ю до кожної краплі</p>
+</footer>
+
+<script>
+// SCROLL REVEAL
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('visible'),80); obs.unobserve(e.target); }
+  });
+}, {threshold:0.1});
+reveals.forEach(el=>obs.observe(el));
+document.querySelectorAll('.cards .card,.why-grid .why-item').forEach((el,i)=>{ el.style.transitionDelay=(i*0.09)+'s'; });
+
+// QUIZ
+const questions = [
+  {
+    q: 'Для чого найчастіше використовуєте олію?',
+    opts: [
+      {text:'🍳 Смажу та тушкую м\'ясо і овочі', val:'fried'},
+      {text:'🥗 Заправляю салати та холодні страви', val:'cold'},
+      {text:'🎂 Пеку: млинці, пироги, випічку', val:'steam'},
+      {text:'💊 Вживаю для здоров\'я та профілактики', val:'health'},
+    ]
+  },
+  {
+    q: 'Який запах олії вам до вподоби?',
+    opts: [
+      {text:'🔥 Насичений горіховий — відчутний і апетитний', val:'fried'},
+      {text:'🌬️ Ледь вловимий, ніжний, майже нейтральний', val:'steam'},
+      {text:'🌿 Природний, живий, трав\'яний', val:'cold'},
+      {text:'🤷 Мені важливіша користь, а не запах', val:'health'},
+    ]
+  },
+  {
+    q: 'Що для вас на першому місці?',
+    opts: [
+      {text:'😋 Смак та аромат готової страви', val:'fried'},
+      {text:'❤️ Максимум вітамінів та живої користі', val:'cold'},
+      {text:'🧘 Баланс — і смачно, і корисно', val:'steam'},
+      {text:'💪 Конкретна підтримка для органів і здоров\'я', val:'health'},
+    ]
+  }
+];
+
+const results = {
+  fried: {icon:'🍳', title:'Вам — Жарена соняшникова!', text:'Ви цінуєте справжній смак і аромат. Жарена олія від Володимира зробить вашу їжу ароматнішою, а кухню — запашною. Ідеальна для борщу та смаження.'},
+  steam: {icon:'💧', title:'Вам — Парена соняшникова!', text:'Ви шукаєте золоту середину. Парена олія — ніжна, без різкого запаху, чудова для випічки та повсякденного приготування їжі.'},
+  cold:  {icon:'🌿', title:'Вам — Сиродавлена!', text:'Ви цінуєте природне і живе. Сиродавлена олія — максимум вітамінів без жодної обробки. Заправляйте салати та вживайте зранку — організм скаже дякую.'},
+  health:{icon:'🌾', title:'Вам — Лляна або Гарбузова!', text:'Ви свідомо дбаєте про здоров\'я. Лляна — лідер за омега-3. Гарбузова — для нирок і чоловічого здоров\'я. Запитайте Володимира — він підбере найкраще саме для вас!'},
+};
+
+let step=0, votes={fried:0,steam:0,cold:0,health:0}, selected=null;
+
+function renderQuestion(){
+  const q = questions[step];
+  document.getElementById('qProgress').textContent=`Питання ${step+1} з ${questions.length}`;
+  document.getElementById('qBar').style.width=((step+1)/questions.length*100)+'%';
+  document.getElementById('qQuestion').textContent=q.q;
+  document.getElementById('qResult').classList.remove('visible');
+  const opts=document.getElementById('qOptions');
+  opts.innerHTML=''; selected=null;
+  q.opts.forEach(o=>{
+    const btn=document.createElement('button');
+    btn.className='quiz-opt'; btn.textContent=o.text;
+    btn.onclick=()=>{
+      document.querySelectorAll('.quiz-opt').forEach(b=>b.classList.remove('selected'));
+      btn.classList.add('selected'); selected=o.val;
+      setTimeout(()=>nextStep(),380);
+    };
+    opts.appendChild(btn);
+  });
+}
+
+function nextStep(){
+  if(selected) votes[selected]++;
+  step++;
+  if(step<questions.length){ renderQuestion(); }
+  else { showResult(); }
+}
+
+function showResult(){
+  const winner=Object.keys(votes).reduce((a,b)=>votes[a]>=votes[b]?a:b);
+  const r=results[winner];
+  document.getElementById('qQuestion').textContent='🎉 Ваш результат:';
+  document.getElementById('qOptions').innerHTML='';
+  document.getElementById('qProgress').textContent='Готово!';
+  document.getElementById('qBar').style.width='100%';
+  document.getElementById('rIcon').textContent=r.icon;
+  document.getElementById('rTitle').textContent=r.title;
+  document.getElementById('rText').textContent=r.text;
+  document.getElementById('qResult').classList.add('visible');
+}
+
+function resetQuiz(){
+  step=0; votes={fried:0,steam:0,cold:0,health:0}; selected=null;
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
